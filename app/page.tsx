@@ -16,7 +16,7 @@ import { Sidebar } from "./components/tree-nav";
 
 function ProfileHighlights({ highlights }: { highlights: Highlight[] }) {
   return (
-    <div className="mt-6 space-y-3">
+    <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 sm:mt-8">
       {highlights.map((highlight, i) => (
         <div key={i} className="flex items-center gap-3">
           <div className="h-5 w-px bg-border-strong" />
@@ -222,19 +222,19 @@ function ProfileView({ section }: { section: ProfileSection }) {
       {/* Hero */}
       <div className="hero-panel relative isolate overflow-hidden border border-border-strong">
         <div className="hero-grid" aria-hidden="true" />
-        <div className="relative z-10 flex flex-col justify-center px-6 py-10 sm:px-10 md:py-16">
+        <div className="relative z-10 flex flex-col justify-center px-5 py-8 sm:px-9 sm:py-12 lg:px-12 lg:py-14">
           <p className="text-xs uppercase tracking-[0.25em] text-text-muted">
             <span className="text-text-soft">~/</span>profile
             <span className="hero-cursor" aria-hidden="true" />
           </p>
-          <h1 className="mt-6 font-bold tracking-tight text-text">
+          <h1 className="mt-5 font-bold tracking-tight text-text sm:mt-7">
             <span className="block text-xs font-normal uppercase tracking-[0.16em] text-text-muted sm:text-sm">
               Hi, I&apos;m
             </span>
-            <span className="mt-2 block text-[2.6rem] leading-[0.98] sm:text-[3.4rem] md:text-[clamp(2.6rem,5vw,4.25rem)]">
+            <span className="mt-3 block text-[clamp(2rem,5.5vw,4.5rem)] leading-[1.08]">
               <span className="hero-name">
                 {section.headline.split(" ").map((word, i, words) => (
-                  <span key={`${word}-${i}`} className="block">
+                  <span key={`${word}-${i}`} className="inline-block mr-[0.25em] last:mr-0">
                     {word}
                     {i === words.length - 1 && (
                       <span className="hero-name-caret" aria-hidden="true" />
@@ -244,7 +244,7 @@ function ProfileView({ section }: { section: ProfileSection }) {
               </span>
             </span>
           </h1>
-          <p className="mt-4 text-base text-text-soft sm:text-lg">{section.role}</p>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-text-soft sm:mt-4 sm:text-lg">{section.role}</p>
 
           <ProfileHighlights highlights={section.highlights} />
         </div>
@@ -252,13 +252,13 @@ function ProfileView({ section }: { section: ProfileSection }) {
 
       {/* Featured card */}
       {section.featuredCard && (
-        <div className="mt-6 max-w-xl">
+        <div className="mt-5 max-w-2xl sm:mt-6">
           <FeaturedCardView card={section.featuredCard} />
         </div>
       )}
 
       {/* Divider */}
-      <div className="my-10 h-px bg-border sm:my-12" />
+      <div className="my-7 h-px bg-border sm:my-9" />
 
       {/* Bio */}
       <p className="max-w-2xl text-[15px] leading-[1.7] text-text-soft">
