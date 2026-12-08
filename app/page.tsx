@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { CSSProperties } from "react";
 import {
   site,
@@ -14,23 +13,6 @@ import {
 } from "@/lib/content";
 import { DigitBackground } from "./components/digit-background";
 import { Sidebar } from "./components/tree-nav";
-
-function Portrait({ avatar }: { avatar: ProfileSection["avatar"] }) {
-  return (
-    <div className="hero-portrait">
-      <div className="hero-glow" aria-hidden="true" />
-      <Image
-        src={avatar.src}
-        alt={avatar.alt}
-        fill
-        quality={95}
-        className="hero-portrait-img"
-        sizes="(min-width: 1024px) 940px, 100vw"
-        priority
-      />
-    </div>
-  );
-}
 
 function ProfileHighlights({ highlights }: { highlights: Highlight[] }) {
   return (
@@ -240,7 +222,7 @@ function ProfileView({ section }: { section: ProfileSection }) {
       {/* Hero */}
       <div className="hero-panel relative isolate overflow-hidden border border-border-strong">
         <div className="hero-grid" aria-hidden="true" />
-        <div className="relative z-10 flex flex-col justify-center px-6 pb-[18rem] pt-10 sm:px-10 sm:pb-[21rem] md:min-h-[560px] md:max-w-[52%] md:py-16 md:pb-16">
+        <div className="relative z-10 flex flex-col justify-center px-6 py-10 sm:px-10 md:py-16">
           <p className="text-xs uppercase tracking-[0.25em] text-text-muted">
             <span className="text-text-soft">~/</span>profile
             <span className="hero-cursor" aria-hidden="true" />
@@ -266,8 +248,6 @@ function ProfileView({ section }: { section: ProfileSection }) {
 
           <ProfileHighlights highlights={section.highlights} />
         </div>
-
-        <Portrait avatar={section.avatar} />
       </div>
 
       {/* Featured card */}
