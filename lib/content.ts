@@ -182,6 +182,15 @@ authentication and payment integration. Active open source contributor with the 
         href: "https://chromewebstore.google.com/detail/real-time-internet-speed/baffnjfijbgpjchgdmbnpkloeccnhenl",
         github: "https://github.com/aajinn/real-time-internet-speed",
       },
+      {
+        year: "2026",
+        title: "insideFrames",
+        kind: "AI-Powered Video Search",
+        summary:
+          "Find moments in long videos using visual clues instead of hours of manual watching. Search for people, objects, and scenes using object detection, tracking, and visual search.",
+        tags: ["React", "Node.js", "Python", "MongoDB", "YOLOv8", "ByteTrack", "OpenCV", "FFmpeg"],
+        github: "https://github.com/ajin-varghese-chandy/insideFrames",
+      },
     ],
   },
   {
