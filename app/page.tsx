@@ -216,13 +216,57 @@ function ToolList({ items }: { items: string[] }) {
   );
 }
 
+function ProjectHighlights() {
+  const section = sections.find((item) => item.kind === "projects");
+  if (!section || section.kind !== "projects") return null;
+  const features: Record<string, [string, string, string]> = {
+    DOCKET: ["Online payments", "#22c55e", "#bbf7d0"],
+    StayInKochi: ["Hostel management", "#0ea5e9", "#bae6fd"],
+    "Real-Time Internet Speed Monitor": ["Live speed monitoring", "#f97316", "#fef08a"],
+    insideFrames: ["AI video search", "#a855f7", "#e9d5ff"],
+  };
+  return (
+    <aside aria-label="Project highlights" className="min-w-0 self-start border border-border-strong bg-surface p-4">
+      <style>{`
+        .feature-flame { position:relative; display:inline-block; width:24px; height:32px; flex:none; isolation:isolate; }
+        .feature-flame i { position:absolute; bottom:3px; left:4px; width:16px; height:23px; border-radius:75% 20% 65% 45%; transform-origin:50% 95%; background:radial-gradient(ellipse at 50% 85%, #fff 0%, var(--flame-light) 22%, var(--flame) 58%, transparent 80%); filter:drop-shadow(0 0 5px var(--flame)); animation:feature-burn .7s ease-in-out infinite alternate; }
+        .feature-flame i:nth-child(2) { left:1px; width:13px; height:19px; animation-delay:-.23s; animation-duration:.53s; }
+        .feature-flame i:nth-child(3) { left:10px; width:11px; height:26px; animation-delay:-.4s; animation-duration:.85s; }
+        .feature-flame b { position:absolute; bottom:8px; left:11px; width:2px; height:2px; border-radius:50%; background:var(--flame-light); box-shadow:0 0 4px var(--flame); animation:feature-ember 1.3s linear infinite; }
+        .feature-flame b:last-child { left:6px; animation-delay:-.65s; }
+        @keyframes feature-burn { 0% { transform:rotate(-16deg) scale(.85,1); } 35% { transform:rotate(12deg) scale(1.05,.8); } 70% { transform:rotate(-8deg) scale(.8,1.2); } 100% { transform:rotate(17deg) scale(1, .94); } }
+        @keyframes feature-ember { 0% { transform:translate(0,0); opacity:0; } 20% { opacity:1; } 100% { transform:translate(5px,-28px) scale(.2); opacity:0; } }
+        @media(prefers-reduced-motion:reduce) { .feature-flame i,.feature-flame b { animation:none; } .feature-flame b { display:none; } }
+      `}</style>
+      <h2 className="border-b border-border pb-3 text-xs font-bold uppercase tracking-wider text-text">Project highlights</h2>
+      <ul className="divide-y divide-border">
+        {section.items.map((project) => {
+          const [feature, color, light] = features[project.title] || [project.kind, "#f97316", "#fef08a"];
+          return (
+            <li key={project.title} className="py-2 last:pb-0">
+              <a href={project.href || project.github || "#projects"} className="group flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+                <span className="feature-flame" aria-hidden="true" style={{ "--flame": color, "--flame-light": light } as CSSProperties}><i /><i /><i /><b /><b /></span>
+                <span className="min-w-0">
+                  <span className="block text-xs text-text-soft group-hover:underline">{project.title === "Real-Time Internet Speed Monitor" ? "Speed Monitor" : project.title}</span>
+                  <span className="block text-sm font-bold" style={{ color }}>{feature}</span>
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </aside>
+  );
+}
+
 function ProfileView({ section }: { section: ProfileSection }) {
   return (
     <>
       {/* Hero */}
       <div className="hero-panel relative isolate overflow-hidden border border-border-strong">
         <div className="hero-grid" aria-hidden="true" />
-        <div className="relative z-10 flex flex-col justify-center px-5 py-8 sm:px-9 sm:py-12 lg:px-12 lg:py-14">
+        <div className="relative z-10 grid items-center gap-6 px-5 py-8 sm:px-9 sm:py-12 lg:px-8 lg:py-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,250px)]">
+          <div className="min-w-0">
           <p className="text-xs uppercase tracking-[0.25em] text-text-muted">
             <span className="text-text-soft">~/</span>profile
             <span className="hero-cursor" aria-hidden="true" />
@@ -231,7 +275,7 @@ function ProfileView({ section }: { section: ProfileSection }) {
             <span className="block text-xs font-normal uppercase tracking-[0.16em] text-text-muted sm:text-sm">
               Hi, I&apos;m
             </span>
-            <span className="mt-3 block text-[clamp(2rem,5.5vw,4.5rem)] leading-[1.08]">
+            <span className="mt-3 block text-[clamp(2rem,5.5vw,4.5rem)] xl:text-[clamp(2rem,3.4vw,3.5rem)] leading-[1.08]">
               <span className="hero-name">
                 {section.headline.split(" ").map((word, i, words) => (
                   <span key={`${word}-${i}`} className="inline-block mr-[0.25em] last:mr-0">
@@ -247,6 +291,8 @@ function ProfileView({ section }: { section: ProfileSection }) {
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-text-soft sm:mt-4 sm:text-lg">{section.role}</p>
 
           <ProfileHighlights highlights={section.highlights} />
+          </div>
+          <ProjectHighlights />
         </div>
       </div>
 
