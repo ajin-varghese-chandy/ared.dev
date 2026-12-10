@@ -226,7 +226,7 @@ function ProjectHighlights() {
     insideFrames: ["AI video search", "#a855f7", "#e9d5ff"],
   };
   return (
-    <aside aria-label="Project highlights" className="min-w-0 self-start border border-border-strong bg-surface p-4">
+    <aside aria-label="Project highlights" className="project-highlight-card min-w-0 self-start border border-border-strong bg-surface p-4">
       <style>{`
         .feature-flame { position:relative; display:inline-block; width:24px; height:32px; flex:none; isolation:isolate; }
         .feature-flame i { position:absolute; bottom:3px; left:4px; width:16px; height:23px; border-radius:75% 20% 65% 45%; transform-origin:50% 95%; background:radial-gradient(ellipse at 50% 85%, #fff 0%, var(--flame-light) 22%, var(--flame) 58%, transparent 80%); filter:drop-shadow(0 0 5px var(--flame)); animation:feature-burn .7s ease-in-out infinite alternate; }
@@ -234,6 +234,31 @@ function ProjectHighlights() {
         .feature-flame i:nth-child(3) { left:10px; width:11px; height:26px; animation-delay:-.4s; animation-duration:.85s; }
         .feature-flame b { position:absolute; bottom:8px; left:11px; width:2px; height:2px; border-radius:50%; background:var(--flame-light); box-shadow:0 0 4px var(--flame); animation:feature-ember 1.3s linear infinite; }
         .feature-flame b:last-child { left:6px; animation-delay:-.65s; }
+
+        .project-highlight-card { position:relative; isolation:isolate; transition:box-shadow .35s,border-color .35s; }
+        .project-highlight-card:has(.project-fire-row:is(:hover,:focus-within)) { border-color:var(--active-fire); box-shadow:0 0 30px -8px var(--active-fire),inset 0 0 26px -16px var(--active-fire); }
+        .project-highlight-card:has(.project-fire-row:nth-child(1):is(:hover,:focus-within)) { --active-fire:#22c55e; }
+        .project-highlight-card:has(.project-fire-row:nth-child(2):is(:hover,:focus-within)) { --active-fire:#0ea5e9; }
+        .project-highlight-card:has(.project-fire-row:nth-child(3):is(:hover,:focus-within)) { --active-fire:#f97316; }
+        .project-highlight-card:has(.project-fire-row:nth-child(4):is(:hover,:focus-within)) { --active-fire:#a855f7; }
+        .project-fire-row { position:relative; isolation:isolate; overflow:hidden; }
+        .project-fire-row a { position:relative; z-index:2; }
+        .project-fire-row::before { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--flame) 17%,transparent),transparent); transform:scaleX(0); transform-origin:left; transition:transform .65s cubic-bezier(.2,.7,.2,1),opacity .4s; opacity:0; }
+        .project-fire-row:is(:hover,:focus-within)::before { transform:scaleX(1); opacity:1; }
+        .feature-flame { transition:transform .35s,filter .35s; }
+        .feature-flame i { transition:width .35s,height .35s,left .35s; }
+        .project-fire-row:is(:hover,:focus-within) .feature-flame { transform:scale(1.22); filter:drop-shadow(0 0 9px var(--flame)); }
+        .project-fire-row:is(:hover,:focus-within) .feature-flame i { width:20px;height:31px; }
+        .project-fire-row:is(:hover,:focus-within) .feature-flame i:nth-child(2) { left:-4px;width:17px;height:24px; }
+        .project-fire-row:is(:hover,:focus-within) .feature-flame i:nth-child(3) { left:12px;width:16px;height:32px; }
+        .fire-spread { position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:1; }
+        .fire-spread em { position:absolute; bottom:-13px; left:calc(var(--n) * 9%); width:38px;height:40px; border-radius:75% 24% 65% 38%; background:radial-gradient(ellipse at 50% 88%,var(--flame-light),var(--flame) 38%,transparent 73%); filter:blur(2px) drop-shadow(0 0 5px var(--flame)); transform-origin:50% 100%; opacity:0; }
+        .project-fire-row:is(:hover,:focus-within) .fire-spread em { animation:spread-burn .8s calc(var(--n) * .045s) ease-in-out infinite alternate both; }
+        .fire-spread::after { content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,color-mix(in srgb,var(--flame) 24%,transparent),transparent);filter:blur(7px);transform:translateX(-110%);opacity:0; }
+        .project-fire-row:is(:hover,:focus-within) .fire-spread::after { animation:heat-trail 1.5s ease-out infinite; }
+        @keyframes spread-burn { from { opacity:.12;transform:rotate(-17deg) scale(.65,.65); } to { opacity:.75;transform:rotate(15deg) scale(1.15,1.15); } }
+        @keyframes heat-trail { 0% {transform:translateX(-110%);opacity:0;} 25% {opacity:1;} 100% {transform:translateX(110%);opacity:0;} }
+        @media(prefers-reduced-motion:reduce) { .project-highlight-card,.project-fire-row::before,.feature-flame,.feature-flame i { transition:none; } .project-fire-row .fire-spread { display:none; } }
         @keyframes feature-burn { 0% { transform:rotate(-16deg) scale(.85,1); } 35% { transform:rotate(12deg) scale(1.05,.8); } 70% { transform:rotate(-8deg) scale(.8,1.2); } 100% { transform:rotate(17deg) scale(1, .94); } }
         @keyframes feature-ember { 0% { transform:translate(0,0); opacity:0; } 20% { opacity:1; } 100% { transform:translate(5px,-28px) scale(.2); opacity:0; } }
         @media(prefers-reduced-motion:reduce) { .feature-flame i,.feature-flame b { animation:none; } .feature-flame b { display:none; } }
@@ -243,7 +268,8 @@ function ProjectHighlights() {
         {section.items.map((project) => {
           const [feature, color, light] = features[project.title] || [project.kind, "#f97316", "#fef08a"];
           return (
-            <li key={project.title} className="py-2 last:pb-0">
+            <li key={project.title} className="project-fire-row py-2 last:pb-0" style={{ "--flame": color, "--flame-light": light } as CSSProperties}>
+              <span className="fire-spread" aria-hidden="true">{Array.from({ length: 11 }, (_, n) => <em key={n} style={{ "--n": n } as CSSProperties} />)}</span>
               <a href={project.href || project.github || "#projects"} className="group flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
                 <span className="feature-flame" aria-hidden="true" style={{ "--flame": color, "--flame-light": light } as CSSProperties}><i /><i /><i /><b /><b /></span>
                 <span className="min-w-0">
