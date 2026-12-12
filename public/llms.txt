@@ -7,7 +7,7 @@
 - Email: careerajin@gmail.com
 - LinkedIn: https://linkedin.com/in/ajin-varghese-chandy
 - GitHub: https://github.com/ajin-varghese-chandy
-- Portfolio: https://ared.dev
+- Portfolio: https://ajin-varghese.vercel.app/
 
 ## Profile
 
